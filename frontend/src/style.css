@@ -1,0 +1,460 @@
+body{color:#233746;background:#f7f9fb;line-height:1.7}nav,footer,.hero{background:#123a59;color:white}.hero{padding:clamp(4rem,10vw,8rem) 1rem}.hero h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:750}.donation{max-width:620px;margin:auto;background:white;padding:clamp(1rem,4vw,2.5rem);border-radius:16px}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #1769aa;outline-offset:4px}
+/* ==========================================
+   LOGO OFFICIEL ACTION MEPHI
+========================================== */
+
+.association-logo {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+}
+
+/* Adaptation aux téléphones mobiles */
+
+@media (max-width: 768px) {
+    .association-logo {
+        width: 65px;
+        height: 65px;
+    }
+}
+
+/* ==========================================
+   NAVIGATION OFFICIELLE ACTION MEPHI
+========================================== */
+
+.am-header {
+    background-color: #ffffff;
+    width: 100%;
+    font-family: Arial, sans-serif;
+}
+
+/* BARRE SUPÉRIEURE */
+
+.am-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 36px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.am-social {
+    background-color: #daf0f8;
+    color: #555555;
+    padding: 12px 30px;
+    min-width: 16%;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.am-top-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 8px 15px;
+}
+
+.am-top-links a,
+.am-top-links span {
+    color: #222222;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 0 10px;
+    border-right: 1px solid #777777;
+}
+
+.am-top-links a:last-child {
+    border-right: none;
+}
+
+.am-top-links a:hover {
+    color: #19a6d2;
+}
+
+/* MENU PRINCIPAL */
+
+.am-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    min-height: 80px;
+    padding: 0;
+}
+
+/* LOGO */
+
+.am-brand {
+    display: flex;
+    align-items: center;
+    padding: 0 35px;
+    text-decoration: none;
+}
+
+.am-logo {
+    width: 85px;
+    height: 80px;
+    object-fit: contain;
+}
+
+/* LIENS */
+
+.am-navigation {
+    display: flex;
+    align-items: stretch;
+    min-height: 80px;
+}
+
+.am-navigation > a,
+.am-navigation > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 18px;
+    color: #555555;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.am-navigation > a:hover,
+.am-navigation > a.active {
+    color: #19a6d2;
+}
+
+/* BOUTON RECHERCHE */
+
+.am-navigation .am-search {
+    padding: 0 25px;
+}
+
+/* ESPACE DONATEUR */
+
+.am-navigation .am-donor-button {
+    background-color: #19a6d2;
+    color: #ffffff;
+    padding: 0 22px;
+}
+
+.am-navigation .am-donor-button:hover,
+.am-navigation .am-donor-button.active {
+    background-color: #148caf;
+    color: #ffffff;
+}
+
+/* BOUTON FAIRE UN DON */
+
+.am-navigation .am-donation-button {
+    background-color: #ff903f;
+    color: #ffffff;
+    padding: 0 22px;
+}
+
+.am-navigation .am-donation-button:hover,
+.am-navigation .am-donation-button.active {
+    background-color: #e87925;
+    color: #ffffff;
+}
+
+.am-donation-button span {
+    font-size: 23px;
+}
+
+/* MENU MOBILE */
+
+.am-menu-toggle {
+    display: none;
+    background: none;
+    border: 1px solid #dddddd;
+    border-radius: 5px;
+    color: #333333;
+    font-size: 26px;
+    padding: 5px 15px;
+    margin-right: 20px;
+    cursor: pointer;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1250px) {
+
+    .am-navbar {
+        flex-wrap: wrap;
+    }
+
+    .am-brand {
+        padding-left: 20px;
+    }
+
+    .am-menu-toggle {
+        display: block;
+    }
+
+    .am-navigation {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .am-navigation.am-open {
+        display: flex;
+    }
+
+    .am-navigation > a,
+    .am-navigation > span {
+        padding: 18px;
+        justify-content: flex-start;
+        border-top: 1px solid #eeeeee;
+    }
+
+
+/* ==========================================
+   PAGE NOUS DÉCOUVRIR
+========================================== */
+
+.am-about {
+    background-color: #f5f7f9;
+    color: #333333;
+    line-height: 1.8;
+}
+
+/* Bannière */
+
+.am-about-hero {
+    background-color: #123954;
+    color: #ffffff;
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.am-about-hero h1 {
+    font-size: clamp(30px, 5vw, 46px);
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.am-about-hero p {
+    font-size: 19px;
+    margin-bottom: 0;
+}
+
+/* Navigation interne */
+
+.am-about-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.am-about-navigation a {
+    color: #126b87;
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    padding: 12px 22px;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 4px;
+}
+
+.am-about-navigation a:hover {
+    background-color: #126b87;
+    color: #ffffff;
+}
+
+/* Sections principales */
+
+.am-about-section {
+    background-color: #ffffff;
+    padding: clamp(20px, 4vw, 40px);
+    margin-bottom: 30px;
+    border-radius: 6px;
+    border-left: 5px solid #19a6d2;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    scroll-margin-top: 30px;
+}
+
+.am-about-section h2 {
+    color: #123954;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.am-about-section h3 {
+    color: #126b87;
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.am-about-section p,
+.am-about-section li {
+    font-size: 17px;
+}
+
+/* Historique de l'association */
+
+.am-history-card {
+    height: 100%;
+    background-color: #edf7fb;
+    border-bottom: 4px solid #19a6d2;
+    padding: 25px;
+    text-align: center;
+    border-radius: 6px;
+}
+
+.am-history-card strong {
+    color: #126b87;
+    font-size: 36px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* Citation du fondateur */
+
+.am-founder-quote {
+    background-color: #123954;
+    color: #ffffff;
+    padding: 25px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+    border-left: 5px solid #ff903f;
+    margin-top: 30px;
+}
+
+/* Initiatives JCS */
+
+.am-jcs-card {
+    height: 100%;
+    padding: 25px;
+    background-color: #f5f7f9;
+    border-top: 4px solid #19a6d2;
+    border-radius: 5px;
+}
+
+.am-jcs-card li {
+    margin-bottom: 10px;
+}
+
+/* Soutenir l'association */
+
+.am-about-support {
+    background-color: #123954;
+    color: #ffffff;
+    padding: 45px 20px;
+    text-align: center;
+    border-radius: 6px;
+}
+
+.am-support-button {
+    display: inline-block;
+    background-color: #ff903f;
+    color: #212529;
+    padding: 15px 30px;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 4px;
+    margin-top: 15px;
+}
+
+.am-support-button:hover {
+    background-color: #e87925;
+    color: #212529;
+}
+
+
+/* ==========================================
+   CONNEXION ESPACE DONATEUR
+========================================== */
+
+.am-donor-login {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f5f7f9;
+    padding: 50px 20px;
+}
+
+.am-login-card {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 460px;
+    padding: 35px;
+    border-radius: 10px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+.am-login-logo {
+    display: block;
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    margin: 0 auto 20px;
+}
+
+.am-login-card h1 {
+    font-size: 26px;
+    color: #123954;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.am-login-card .form-control {
+    min-height: 48px;
+}
+
+.am-login-button {
+    width: 100%;
+    padding: 14px;
+    background-color: #126b87;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.am-login-button:hover {
+    background-color: #123954;
+}
+
+.am-login-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+}
+
+@media (max-width: 768px) {
+
+    .am-topbar {
+        flex-direction: column;
+    }
+
+    .am-social {
+        width: 100%;
+    }
+
+    .am-top-links {
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .am-logo {
+        width: 75px;
+        height: 70px;
+    }
+}
+

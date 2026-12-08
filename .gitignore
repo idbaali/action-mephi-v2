@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+dist/
+database/action_mephi.sql
+database/action_mephi_v2.sql

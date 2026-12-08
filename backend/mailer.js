@@ -18,11 +18,11 @@ const transporter = nodemailer.createTransport({
     port: Number(process.env.SMTP_PORT),
     secure: process.env.SMTP_SECURE === "true",
 
-    auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASSWORD
-    }
-});
+//     auth: {
+//         user: process.env.SMTP_USER,
+//         pass: process.env.SMTP_PASSWORD
+//     }
+// });
 
 // Exportation du service de messagerie
 module.exports = transporter;

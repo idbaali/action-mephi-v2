@@ -23,6 +23,7 @@ const PORT = process.env.PORT || 3000;
 // ==========================================
 
 app.use(helmet());
+app.post("/api/stripe/webhook", express.raw({ type: "application/json" }), require("./stripeWebhook"));
 app.use(express.json({ limit: "256kb" }));
 
 if (!process.env.SESSION_SECRET) {
@@ -46,6 +47,7 @@ const sessionStore = new MySQLStore({
     expiration: 3600000
 });
 
+app.set("trust proxy", "loopback");
 app.use(session({
     name: "action_mephi.sid",
     secret: process.env.SESSION_SECRET,
@@ -446,6 +448,13 @@ app.post("/api/admin/logout", requireAdmin, (req, res) => {
 
 app.post("/api/donations/checkout", async (req, res) => {
 
+    if (req.body?.method === "paypal") {
+        return res.status(503).json({
+            message: "PayPal sera bientot disponible."
+        });
+    }
+
+
     const {
         first_name,
         last_name,
@@ -530,16 +539,39 @@ app.post("/api/donations/checkout", async (req, res) => {
                 "EUR",
                 method,
                 "pending",
-                1
+                method === "card" &&
+                process.env.STRIPE_MODE === "live" ? 0 : 1
             ]
         );
 
         await connection.commit();
 
         console.log(
-            "Don simulé enregistré :",
+            "Demande de don enregistree :",
             donationResult.insertId
         );
+
+        
+        if (method === "card") {
+            const createStripeCheckout = require("./stripeCheckout");
+
+            const session = await createStripeCheckout({
+                donationId: donationResult.insertId,
+                amountCents,
+                email
+            });
+
+            await connection.execute(
+                "UPDATE donations SET payment_processor = ?, provider_reference = ? WHERE id = ?",
+                ["stripe", session.id, donationResult.insertId]
+            );
+
+            return res.status(201).json({
+                id: donationResult.insertId,
+                checkoutUrl: session.url,
+                message: process.env.STRIPE_MODE === "live" ? "Session de paiement creee." : "Session Stripe creee en mode test."
+            });
+        }
 
         return res.status(201).json({
             id: donationResult.insertId,
@@ -552,7 +584,7 @@ app.post("/api/donations/checkout", async (req, res) => {
 
         console.error(
             "Erreur enregistrement du don :",
-            error.code
+            error.type, error.code, error.message
         );
 
         return res.status(500).json({
@@ -599,7 +631,8 @@ app.get(
                     ), 0) / 100 AS paypal_amount
 
                 FROM donations
-                WHERE is_test = 1
+                WHERE is_test = ${process.env.STRIPE_MODE === "live" ? 0 : 1}
+                AND status = 'paid'
             `);
 
             return res.json(rows[0]);
@@ -640,7 +673,8 @@ app.get(
                     is_test,
                     created_at
                 FROM donations
-                WHERE is_test = 1
+                WHERE is_test = ${process.env.STRIPE_MODE === "live" ? 0 : 1}
+                AND status = 'paid'
                 ORDER BY created_at DESC, id DESC
             `);
 
@@ -1166,7 +1200,8 @@ app.get(
                     created_at
                  FROM donations
                  WHERE donor_id = ?
-                 AND is_test = 1
+                 AND is_test = ${process.env.STRIPE_MODE === "live" ? 0 : 1}
+                 AND status = 'paid'
                  ORDER BY created_at DESC, id DESC`,
                 [id]
             );
@@ -1188,7 +1223,8 @@ app.get(
 
                  FROM donations
                  WHERE donor_id = ?
-                 AND is_test = 1
+                 AND is_test = ${process.env.STRIPE_MODE === "live" ? 0 : 1}
+                 AND status = 'paid'
                  GROUP BY currency`,
                 [id]
             );
@@ -1583,6 +1619,26 @@ app.post(
 
             // Valider toutes les opérations
             await connection.commit();
+
+
+            // Notification automatique ACTION MEPHI
+            try {
+                await transporter.sendMail({
+                    from: process.env.MAIL_FROM,
+                    to: "info@actionmephi.fr",
+                    subject: "Nouveau donateur - ACTION MEPHI",
+                    text: [
+                        "Un nouveau donateur a active son compte.",
+                        "Prenom : " + registration.first_name,
+                        "Nom : " + registration.last_name,
+                        "Email : " + registration.email,
+                        "Statut : Compte active"
+                    ].join("\n")
+                });
+                console.log("Notification association envoyee");
+            } catch (mailError) {
+                console.error("Erreur notification association :", mailError.message);
+            }
 
             console.log(
                 "Compte donateur activé :",

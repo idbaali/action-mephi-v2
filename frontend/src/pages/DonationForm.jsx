@@ -135,7 +135,7 @@ export default function DonationForm({
         }
 
         // Vérification du moyen de paiement
-        if (!["card", "paypal"].includes(form.method)) {
+        if (!["card"].includes(form.method)) {
 
             setError("Moyen de paiement invalide.");
 
@@ -182,6 +182,12 @@ export default function DonationForm({
             }
 
             // Message de confirmation
+            
+            if (data.checkoutUrl) {
+                window.location.assign(data.checkoutUrl);
+                return;
+            }
+
             setSuccess(data.message);
 
             // Réinitialisation du formulaire
@@ -229,6 +235,8 @@ export default function DonationForm({
             </h2>
 
             {/* Avertissement de simulation */}
+            {import.meta.env.VITE_STRIPE_MODE !== "live" && (
+
 
             <div
                 className="alert alert-warning"
@@ -239,6 +247,7 @@ export default function DonationForm({
                 aucun paiement réel.
 
             </div>
+            )}
 
             {/* Message de succès */}
 
@@ -485,6 +494,7 @@ export default function DonationForm({
                             <input
                                 type="radio"
                                 id="paypal"
+                                disabled
                                 name="method"
                                 value="paypal"
                                 className="form-check-input"
@@ -499,7 +509,7 @@ export default function DonationForm({
                                 htmlFor="paypal"
                                 className="form-check-label"
                             >
-                                PayPal
+                                PayPal (bientôt disponible)
                             </label>
 
                         </div>
@@ -557,7 +567,7 @@ export default function DonationForm({
 
                         {loading
                             ? "Enregistrement en cours..."
-                            : `Simuler un don de ${formatAmount(
+                            : `${import.meta.env.VITE_STRIPE_MODE === "live" ? "Faire un don de" : "Simuler un don de"} ${formatAmount(
                                 Number(form.amount) || 0
                             )}`
                         }

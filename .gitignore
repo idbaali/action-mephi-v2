@@ -7,3 +7,11 @@ node_modules/
 dist/
 database/action_mephi.sql
 database/action_mephi_v2.sql
+# Fichiers sensibles et sauvegardes
+.env
+.env.*
+!.env.example
+*.bak
+*.backup*
+*.before-*
+*.sql

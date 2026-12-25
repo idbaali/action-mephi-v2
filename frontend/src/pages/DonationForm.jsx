@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 
 // ==========================================
@@ -32,6 +32,44 @@ export default function DonationForm({
     const [success, setSuccess] = useState("");
 
     const [error, setError] = useState("");
+
+    useEffect(() => {
+        const params = new URLSearchParams(window.location.search);
+        const orderId = params.get("token");
+
+        if (params.get("paypal") !== "success" || !orderId) {
+            return;
+        }
+
+        setLoading(true);
+
+        fetch("/api/donations/paypal/capture", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ orderId })
+        })
+        .then(async response => {
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message);
+            }
+
+            setSuccess(data.message);
+
+            const url = new URL(window.location.href);
+            url.searchParams.delete("paypal");
+            url.searchParams.delete("token");
+            url.searchParams.delete("PayerID");
+            window.history.replaceState({}, "", url);
+        })
+        .catch(error => setError(error.message))
+        .finally(() => setLoading(false));
+
+    }, []);
+
 
     // Montants proposés
     const amounts = [10, 20, 50, 100, 200];
@@ -135,7 +173,7 @@ export default function DonationForm({
         }
 
         // Vérification du moyen de paiement
-        if (!["card"].includes(form.method)) {
+        if (!["card", "paypal"].includes(form.method)) {
 
             setError("Moyen de paiement invalide.");
 
@@ -494,7 +532,6 @@ export default function DonationForm({
                             <input
                                 type="radio"
                                 id="paypal"
-                                disabled
                                 name="method"
                                 value="paypal"
                                 className="form-check-input"
@@ -509,7 +546,7 @@ export default function DonationForm({
                                 htmlFor="paypal"
                                 className="form-check-label"
                             >
-                                PayPal (bientôt disponible)
+                                PayPal
                             </label>
 
                         </div>
@@ -578,8 +615,9 @@ export default function DonationForm({
 
                 <p className="text-center text-muted small mt-3 mb-0">
 
-                    Aucun prélèvement bancaire
-                    ne sera effectué.
+                    {import.meta.env.VITE_STRIPE_MODE === "live"
+        ? "Votre don sera effectué via un paiement sécurisé par carte bancaire ou PayPal."
+        : "Aucun prélèvement bancaire ne sera effectué."}
 
                 </p>
 

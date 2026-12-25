@@ -1,7 +1,15 @@
 const db = require("./db");
 const transporter = require("./mailer");
 
-async function notifyDonation(sessionId, isLive) {
+async function notifyDonation(sessionId, isLive, processor = "stripe") {
+    if (!["stripe", "paypal"].includes(processor)) {
+        throw new Error("Moyen de paiement invalide");
+    }
+
+    const paymentLabel = processor === "paypal"
+        ? "PayPal"
+        : "Carte bancaire Stripe";
+
     if (typeof isLive !== "boolean") {
         throw new Error("Mode de paiement invalide");
     }
@@ -13,10 +21,10 @@ async function notifyDonation(sessionId, isLive) {
          FROM donations d
          JOIN donors p ON p.id = d.donor_id
          WHERE d.provider_reference = ?
-           AND d.payment_processor = 'stripe'
+           AND d.payment_processor = ?
            AND d.status = 'paid'
            AND d.is_test = ${isLive ? 0 : 1}`,
-        [sessionId]
+        [sessionId, processor]
     );
 
     if (!rows.length) return;
@@ -35,7 +43,7 @@ async function notifyDonation(sessionId, isLive) {
 Donateur : ${nom}
 Email : ${don.email}
 Montant : ${montant}
-Paiement : Carte bancaire Stripe
+Paiement : ${paymentLabel}
 Reference : ${don.id}
 
 ${notice}`
@@ -52,6 +60,7 @@ ${notice}`
 Merci pour votre soutien a ACTION MEPHI.
 
 Montant du paiement : ${montant}
+Moyen de paiement : ${paymentLabel}
 Statut : Paiement confirme.
 
 ${notice}

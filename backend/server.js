@@ -446,11 +446,16 @@ app.post("/api/admin/logout", requireAdmin, (req, res) => {
 // 11. ENREGISTREMENT DES DONS SIMULÉS
 // ==========================================
 
+app.post("/api/paypal/webhook", require("./paypalWebhook"));
+
+app.post("/api/donations/paypal/capture", require("./paypalConfirm"));
+
 app.post("/api/donations/checkout", async (req, res) => {
 
-    if (req.body?.method === "paypal") {
+    if (req.body?.method === "paypal" &&
+        !["sandbox", "live"].includes(process.env.PAYPAL_MODE)) {
         return res.status(503).json({
-            message: "PayPal sera bientot disponible."
+            message: "PayPal est actuellement indisponible."
         });
     }
 
@@ -539,8 +544,8 @@ app.post("/api/donations/checkout", async (req, res) => {
                 "EUR",
                 method,
                 "pending",
-                method === "card" &&
-                process.env.STRIPE_MODE === "live" ? 0 : 1
+                (method === "card" && process.env.STRIPE_MODE === "live") ||
+                (method === "paypal" && process.env.PAYPAL_MODE === "live") ? 0 : 1
             ]
         );
 
@@ -573,10 +578,25 @@ app.post("/api/donations/checkout", async (req, res) => {
             });
         }
 
-        return res.status(201).json({
-            id: donationResult.insertId,
-            message: "Don simulé enregistré avec succès. Aucun prélèvement."
-        });
+        if (method === "paypal") {
+            const createPayPalCheckout = require("./paypalCheckout");
+
+            const order = await createPayPalCheckout({
+                donationId: donationResult.insertId,
+                amountCents
+            });
+
+            await connection.execute(
+                "UPDATE donations SET payment_processor = ?, provider_reference = ? WHERE id = ?",
+                ["paypal", order.id, donationResult.insertId]
+            );
+
+            return res.status(201).json({
+                id: donationResult.insertId,
+                checkoutUrl: order.checkoutUrl,
+                message: process.env.PAYPAL_MODE === "live" ? "Session PayPal creee." : "Commande PayPal creee en mode test."
+            });
+        }
 
     } catch (error) {
 

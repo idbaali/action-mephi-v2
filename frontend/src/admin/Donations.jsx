@@ -154,7 +154,7 @@ export default function Donations() {
             formatProvider(donation.provider),
             formatStatus(donation.status),
             formatDate(donation.created_at),
-            "TEST"
+            Number(donation.is_test) === 0 ? "RÉEL" : "TEST"
         ]);
 
         const csv = [headers, ...rows]
@@ -233,9 +233,13 @@ export default function Donations() {
 
             {/* Information sur le mode test */}
 
-            <div className="alert alert-warning">
-                Mode test : aucun paiement réel n'a été effectué.
-            </div>
+            <div className={import.meta.env.VITE_STRIPE_MODE === "live"
+            ? "alert alert-success"
+            : "alert alert-warning"}>
+            {import.meta.env.VITE_STRIPE_MODE === "live"
+                ? "Mode production : paiements réels."
+                : "Mode test : aucun paiement réel."}
+        </div>
 
             {/* Statistiques */}
 
@@ -431,9 +435,11 @@ export default function Donations() {
 
                                         <td>
 
-                                            <span className="badge bg-info text-dark">
-                                                TEST
-                                            </span>
+                                            <span className={Number(donation.is_test) === 0
+        ? "badge bg-success"
+        : "badge bg-info text-dark"}>
+        {Number(donation.is_test) === 0 ? "RÉEL" : "TEST"}
+    </span>
 
                                         </td>
 

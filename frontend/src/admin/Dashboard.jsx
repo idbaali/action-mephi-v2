@@ -99,10 +99,13 @@ export default function Dashboard() {
 
             {/* Information sur le mode test */}
 
-            <div className="alert alert-warning">
-                Mode test : aucun paiement réel
-                n'a été effectué.
-            </div>
+            <div className={import.meta.env.VITE_STRIPE_MODE === "live"
+            ? "alert alert-success"
+            : "alert alert-warning"}>
+            {import.meta.env.VITE_STRIPE_MODE === "live"
+                ? "Mode production : paiements réels."
+                : "Mode test : aucun paiement réel."}
+        </div>
 
             {/* Chargement */}
 

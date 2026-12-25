@@ -1,77 +1,115 @@
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link, NavLink } from "react-router-dom";
+import Footer, { SocialLinks } from "./Footer";
 
 export default function Navbar() {
 
+    const [menuOpen, setMenuOpen] = useState(false);
+
     // ==========================================
-    // 1. GESTION DU MENU MOBILE
+    // GESTION DU DÉFILEMENT MOBILE
     // ==========================================
 
-    const [menuOpen, setMenuOpen] = useState(false);
+    useEffect(() => {
+
+        if (!menuOpen) return;
+
+        const scrollPosition = window.scrollY;
+
+        const previousStyles = {
+            position: document.body.style.position,
+            top: document.body.style.top,
+            width: document.body.style.width,
+            overflow: document.body.style.overflow
+        };
+
+        document.body.style.position = "fixed";
+        document.body.style.top = `-${scrollPosition}px`;
+        document.body.style.width = "100%";
+        document.body.style.overflow = "hidden";
+
+        return () => {
+
+            Object.assign(document.body.style, previousStyles);
+
+            window.scrollTo(0, scrollPosition);
+        };
+
+    }, [menuOpen]);
+
+    // Fermer le menu lors du passage sur ordinateur
+
+    useEffect(() => {
+
+        function handleResize() {
+            if (window.innerWidth > 1250) {
+                setMenuOpen(false);
+            }
+        }
+
+        window.addEventListener("resize", handleResize);
+
+        return () => {
+            window.removeEventListener("resize", handleResize);
+        };
+
+    }, []);
 
     function closeMenu() {
         setMenuOpen(false);
+    }
+
+    function TopLinks() {
+        return (
+            <>
+                <span>S'inscrire à la newsletter</span>
+                <span>Radio</span>
+                <span>Contact</span>
+                <span>FAQ</span>
+
+                <Link to="/admin/login" onClick={closeMenu}>
+                    Connexion
+                </Link>
+            </>
+        );
     }
 
     return (
 
         <header className="am-header">
 
-            {/* ==========================================
-                2. BARRE SUPÉRIEURE
-            ========================================== */}
+            {/* BARRE SUPÉRIEURE */}
 
             <div className="am-topbar">
 
                 <div className="am-social">
-                    SUIVEZ-NOUS
+
+                    <span>SUIVEZ-NOUS</span>
+
+                    <SocialLinks />
+
                 </div>
 
                 <div className="am-top-links">
-
-                    <span>S'inscrire à la newsletter</span>
-
-                    <span>Radio</span>
-
-                    <span>Contact</span>
-
-                    <span>FAQ</span>
-
-                    <Link to="/admin/login">
-                        Connexion
-                    </Link>
-
+                    <TopLinks />
                 </div>
 
             </div>
 
-            {/* ==========================================
-                3. MENU PRINCIPAL
-            ========================================== */}
+            {/* MENU PRINCIPAL */}
 
             <nav
                 className="am-navbar"
                 aria-label="Navigation principale"
+                onKeyDown={event => {
+                    if (event.key === "Escape") {
+                        closeMenu();
+                    }
+                }}
             >
 
-                {/* LOGO OFFICIEL ACTION MEPHI */}
-
-                <Link
-                    to="/"
-                    className="am-brand"
-                    onClick={closeMenu}
-                >
-
-                    <img
-                        src="/images/logo-action-mephi.png"
-                        alt="ACTION MEPHI"
-                        className="am-logo"
-                    />
-
-                </Link>
-
-                {/* BOUTON MENU MOBILE */}
+                {/* HAMBURGER MOBILE */}
 
                 <button
                     type="button"
@@ -85,20 +123,65 @@ export default function Navbar() {
                     aria-controls="am-navigation"
                     onClick={() => setMenuOpen(previous => !previous)}
                 >
-                    ☰
+                    {menuOpen ? "✕" : "☰"}
                 </button>
 
-                {/* ==========================================
-                    4. LIENS DE NAVIGATION
-                ========================================== */}
+                {/* ICÔNE DONATEUR MOBILE */}
+
+                <Link
+                    to="/espace-donateur/connexion"
+                    className="am-mobile-user"
+                    aria-label="Espace donateur"
+                    onClick={closeMenu}
+                >
+                    <svg
+                        width="22"
+                        height="22"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        aria-hidden="true"
+                    >
+                        <circle cx="12" cy="12" r="10" />
+                        <circle cx="12" cy="9" r="3" />
+                        <path d="M6 19 Q6 13 12 13 Q18 13 18 19" />
+                    </svg>
+                </Link>
+
+                {/* LOGO OFFICIEL */}
+
+                <Link
+                    to="/"
+                    className="am-brand"
+                    onClick={closeMenu}
+                >
+                    <img
+                        src="/images/logo-action-mephi.png"
+                        alt="ACTION MEPHI"
+                        className="am-logo"
+                    />
+                </Link>
+
+                {/* FAIRE UN DON MOBILE */}
+
+                <Link
+                    to="/faire-un-don"
+                    className="am-mobile-donation"
+                    onClick={closeMenu}
+                >
+                    <span aria-hidden="true">♥</span>
+                    FAIRE UN DON
+                </Link>
+
+                {/* LIENS DE NAVIGATION */}
 
                 <div
                     id="am-navigation"
-                    className={`am-navigation ${menuOpen ? "am-open" : ""
-                        }`}
+                    className={`am-navigation ${
+                        menuOpen ? "am-open" : ""
+                    }`}
                 >
-
-                    {/* ACCUEIL */}
 
                     <NavLink
                         to="/"
@@ -108,16 +191,12 @@ export default function Navbar() {
                         ACCUEIL
                     </NavLink>
 
-                    {/* NOUS DÉCOUVRIR */}
-
                     <NavLink
                         to="/nous-decouvrir"
                         onClick={closeMenu}
                     >
                         NOUS DÉCOUVRIR
                     </NavLink>
-
-                    {/* NOS DOMAINES D'ACTIONS */}
 
                     <a
                         href="/#actions"
@@ -126,8 +205,6 @@ export default function Navbar() {
                         NOS DOMAINES D'ACTIONS
                     </a>
 
-                    {/* ACTUALITÉS */}
-
                     <NavLink
                         to="/actualites"
                         onClick={closeMenu}
@@ -135,13 +212,11 @@ export default function Navbar() {
                         ACTUALITÉS
                     </NavLink>
 
-                    {/* BÉNÉVOLE - À DÉVELOPPER */}
-
                     <span className="am-disabled">
                         BÉNÉVOLE
                     </span>
 
-                    {/* RECHERCHE DES ACTUALITÉS */}
+                    {/* RECHERCHE */}
 
                     <Link
                         to="/actualites"
@@ -149,7 +224,6 @@ export default function Navbar() {
                         aria-label="Accéder aux actualités"
                         onClick={closeMenu}
                     >
-
                         <svg
                             width="21"
                             height="21"
@@ -160,24 +234,17 @@ export default function Navbar() {
                             aria-hidden="true"
                         >
                             <circle cx="10" cy="10" r="6" />
-
                             <path d="M15 15 L21 21" />
-
                         </svg>
-
                     </Link>
 
-                    {/* ==========================================
-                        5. ESPACE DONATEUR
-                        Lien administratif provisoire
-                    ========================================== */}
+                    {/* ESPACE DONATEUR */}
 
                     <NavLink
                         to="/espace-donateur/connexion"
                         className="am-donor-button"
                         onClick={closeMenu}
                     >
-
                         <svg
                             width="20"
                             height="20"
@@ -187,40 +254,40 @@ export default function Navbar() {
                             strokeWidth="2"
                             aria-hidden="true"
                         >
-
                             <circle cx="12" cy="12" r="10" />
-
                             <circle cx="12" cy="9" r="3" />
-
                             <path d="M6 19 Q6 13 12 13 Q18 13 18 19" />
-
                         </svg>
 
                         ESPACE DONATEUR
 
                     </NavLink>
 
-                    {/* ==========================================
-                        6. FAIRE UN DON
-                    ========================================== */}
+                    {/* FAIRE UN DON ORDINATEUR */}
 
                     <Link
                         to="/faire-un-don"
                         className="am-donation-button"
                         onClick={closeMenu}
                     >
-
                         <span aria-hidden="true">♥</span>
-
                         FAIRE UN DON
-
                     </Link>
+
+                    {/* LIENS SECONDAIRES MOBILE */}
+
+                    <div className="am-mobile-links">
+                        <TopLinks />
+                    </div>
+
+                    {/* FOOTER DU MENU RESPONSIVE */}
+
+                    <Footer mobile />
 
                 </div>
 
             </nav>
 
         </header>
-
     );
 }

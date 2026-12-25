@@ -180,39 +180,161 @@ body{color:#233746;background:#f7f9fb;line-height:1.7}nav,footer,.hero{backgroun
     cursor: pointer;
 }
 
-/* RESPONSIVE DESIGN */
+/* ==========================================
+   NAVIGATION RESPONSIVE ACTION MEPHI
+========================================== */
+.am-mobile-user,
+.am-mobile-donation,
+.am-mobile-links {
+    display: none;
+}
 
 @media (max-width: 1250px) {
-
+    .am-header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background: #ffffff;
+    }
+    .am-topbar { display: block; min-height: auto; }
+    .am-social { width: 100%; padding: 8px 0; }
+    .am-top-links { display: none; }
     .am-navbar {
-        flex-wrap: wrap;
+        display: grid;
+        grid-template-columns: 44px 44px minmax(0, 1fr) minmax(120px, 36%);
+        position: relative;
+        align-items: center;
+        min-height: 65px;
+        padding: 0;
     }
-
-    .am-brand {
-        padding-left: 20px;
-    }
-
     .am-menu-toggle {
-        display: block;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        margin: 0;
+        padding: 0;
+        border: none;
+        border-radius: 0;
+        background: transparent;
+        font-size: 28px;
     }
-
+    .am-mobile-user {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        color: #555555;
+        text-decoration: none;
+    }
+    .am-brand { justify-content: center; padding: 0 12px 0 0; min-width: 0; }
+    .am-logo { width: 75px; max-width: 100%; height: 65px; }
+    .am-mobile-donation {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        align-self: stretch;
+        gap: 7px;
+        padding: 0 12px;
+        box-sizing: border-box;
+        background: #ff903f;
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+    .am-mobile-donation:hover { background: #e87925; color: #ffffff; }
     .am-navigation {
         display: none;
-        flex-direction: column;
+        grid-column: 1 / -1;
         width: 100%;
+        min-height: 0;
+        background: #ffffff;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        height: calc(100vh - 120px);
+        max-height: calc(100vh - 120px);
+        height: calc(100dvh - 120px - env(safe-area-inset-bottom, 0px));
+        max-height: calc(100dvh - 120px - env(safe-area-inset-bottom, 0px));
+        overflow-y: auto;
+        overflow-x: hidden;
+        overscroll-behavior-y: contain;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-y;
+        box-sizing: border-box;
+        z-index: 1001;
+    }
+    .am-navigation.am-open { display: flex; }
+
+    /* Bloquer la page derrière le menu ouvert */
+    html:has(.am-navigation.am-open),
+    body:has(.am-navigation.am-open) {
+        overflow: hidden;
+        overscroll-behavior: none;
     }
 
-    .am-navigation.am-open {
-        display: flex;
+    .am-header:has(.am-navigation.am-open) {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
     }
-
+    .am-navigation > * { flex: 0 0 auto; }
+    .am-navigation .am-donor-button {
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        min-height: 60px;
+        padding: 18px 22px;
+        font-size: 15px;
+        gap: 10px;
+    }
+    .am-navigation .am-search {
+        min-height: 50px;
+        padding: 14px 22px;
+    }
     .am-navigation > a,
     .am-navigation > span {
-        padding: 18px;
         justify-content: flex-start;
+        padding: 16px 22px;
         border-top: 1px solid #eeeeee;
+        white-space: normal;
     }
+    .am-navigation .am-donation-button { display: none; }
+    .am-mobile-links {
+        display: flex;
+        flex-direction: column;
+        background: #f5f7f9;
+        padding: 10px 22px;
+    }
+    .am-mobile-links a,
+    .am-mobile-links span {
+        flex-shrink: 0;
+        padding: 10px 0;
+        color: #555555;
+        font-size: 14px;
+        text-decoration: none;
+    }
+}
 
+@keyframes amMenuOpen {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 375px) {
+    .am-mobile-donation { padding: 0 6px; font-size: 12px; }
+    .am-logo { width: 65px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .am-navigation.am-open { animation: none; }
+}
 
 /* ==========================================
    PAGE NOUS DÉCOUVRIR
@@ -434,27 +556,295 @@ body{color:#233746;background:#f7f9fb;line-height:1.7}nav,footer,.hero{backgroun
     cursor: not-allowed;
 }
 
+/* ==========================================
+   CARROUSEL ACCUEIL ACTION MEPHI
+========================================== */
 
+.hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
 }
 
-@media (max-width: 768px) {
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
 
-    .am-topbar {
+.home-carousel {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.home-carousel .carousel-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.home-carousel .carousel-slide.active {
+    opacity: 1;
+}
+
+/* Protection de la lisibilité du texte */
+
+.home-carousel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    pointer-events: none;
+}
+
+/* Flèches de navigation */
+
+.carousel-prev,
+.carousel-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 4;
+    background: rgba(0, 0, 0, 0.35);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    cursor: pointer;
+}
+
+.carousel-prev {
+    left: 15px;
+}
+
+.carousel-next {
+    right: 15px;
+}
+
+/* Indicateurs et pause */
+
+.carousel-dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 4;
+}
+
+.carousel-dots button {
+    width: 12px;
+    height: 12px;
+    border: 1px solid white;
+    border-radius: 50%;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+}
+
+.carousel-dots button.active {
+    background: white;
+}
+
+.carousel-dots .carousel-pause {
+    width: 32px;
+    height: 32px;
+    color: white;
+}
+
+/* Adaptation mobile */
+
+@media (max-width: 768px) {
+    .hero {
+        padding: 80px 40px;
+    }
+
+    .carousel-prev,
+    .carousel-next {
+        width: 30px;
+        height: 30px;
+    }
+
+    .carousel-prev {
+        left: 5px;
+    }
+
+    .carousel-next {
+        right: 5px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-carousel .carousel-slide {
+        transition: none;
+    }
+}
+
+
+/* ==========================================
+   RÉSEAUX SOCIAUX ACTION MEPHI
+========================================== */
+
+.am-social {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.am-social-icons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.am-social-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: #ffffff;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+
+.am-social-icons a:hover {
+    transform: translateY(-3px);
+    color: #ffffff;
+}
+
+.am-social-icons svg {
+    width: 19px;
+    height: 19px;
+}
+
+.am-facebook {
+    background-color: #1877f2;
+}
+
+.am-instagram {
+    background: linear-gradient(
+        45deg,
+        #feda75,
+        #fa7e1e,
+        #d62976,
+        #962fbf,
+        #4f5bd5
+    );
+}
+
+.am-twitter {
+    background-color: #000000;
+}
+
+/* ICÔNES DE LA BARRE SUPÉRIEURE */
+
+.am-topbar .am-social-icons a {
+    width: 25px;
+    height: 25px;
+}
+
+.am-topbar .am-social-icons svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* ==========================================
+   FOOTER OFFICIEL ACTION MEPHI
+========================================== */
+
+.am-footer {
+    box-sizing: border-box;
+    width: 100%;
+    background-color: #123a59;
+    color: #ffffff;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.am-footer h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+.am-footer-divider {
+    width: 80%;
+    height: 1px;
+    margin: 22px auto;
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+.am-footer p {
+    font-size: 13px;
+    margin: 8px 0;
+    color: #ffffff;
+}
+
+.am-footer-creator strong {
+    display: block;
+    margin-top: 5px;
+    color: #ff903f;
+    font-size: 15px;
+}
+
+.am-footer-mobile {
+    display: none;
+}
+
+/* ==========================================
+   FOOTER ET DÉFILEMENT RESPONSIVE
+========================================== */
+
+@media (max-width: 1250px) {
+
+    .am-footer-mobile {
+        display: block;
+        flex-shrink: 0;
+        padding: 25px 15px;
+    }
+
+    .am-navigation.am-open {
+        display: flex;
         flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-height: calc(100vh - 120px);
+        max-height: calc(100dvh - 120px);
+        overflow-y: auto;
+        overflow-x: hidden;
+        overscroll-behavior-y: contain;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-y;
+        animation: none;
+        z-index: 1001;
+    }
+
+    .am-navigation > * {
+        flex-shrink: 0;
+    }
+
+    .am-navigation .am-donor-button {
+        justify-content: center;
+        align-items: center;
+        text-align: center;
     }
 
     .am-social {
-        width: 100%;
-    }
-
-    .am-top-links {
-        justify-content: center;
-        gap: 8px;
-    }
-
-    .am-logo {
-        width: 75px;
-        height: 70px;
+        padding: 5px 0;
     }
 }
 

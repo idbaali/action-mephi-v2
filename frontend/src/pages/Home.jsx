@@ -6,6 +6,9 @@ import { Link } from "react-router-dom";
 // Menu principal réutilisable
 import Navbar from "../components/Navbar";
 
+
+import Carousel from "../components/Carousel";
+
 // Composant de dons réutilisable
 import DonationForm from "./DonationForm";
 
@@ -130,8 +133,10 @@ export default function Home() {
                     id="accueil"
                     className="hero text-center"
                 >
+                    <Carousel />
 
-                    <div className="container">
+                    <div className="container hero-content">
+
 
                         <p className="text-uppercase">
                             Solidarité · Dignité · Inclusion

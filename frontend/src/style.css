@@ -1,4 +1,6 @@
 body{color:#233746;background:#f7f9fb;line-height:1.7}nav,footer,.hero{background:#123a59;color:white}.hero{padding:clamp(4rem,10vw,8rem) 1rem}.hero h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:750}.donation{max-width:620px;margin:auto;background:white;padding:clamp(1rem,4vw,2.5rem);border-radius:16px}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #1769aa;outline-offset:4px}
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap');
+
 /* ==========================================
    LOGO OFFICIEL ACTION MEPHI
 ========================================== */
@@ -72,6 +74,23 @@ body{color:#233746;background:#f7f9fb;line-height:1.7}nav,footer,.hero{backgroun
 
 .am-top-links a:hover {
     color: #19a6d2;
+}
+
+
+
+/* NOM ACTION MEPHIBOSHETH - TOPBAR */
+
+.am-topbar .am-social {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.am-topbar-name {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
 }
 
 /* MENU PRINCIPAL */
@@ -803,6 +822,203 @@ body{color:#233746;background:#f7f9fb;line-height:1.7}nav,footer,.hero{backgroun
 }
 
 /* ==========================================
+   ACTION MEPHI - DESIGN NEWSLETTER ET FOOTER
+   ========================================== */
+
+/* BANDEAU NEWSLETTER */
+
+.am-newsletter {
+    background: #daf1f8;
+    padding: 60px 4%;
+    color: #252525;
+    width: 100%;
+}
+
+.am-newsletter-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 60px;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+.am-newsletter h2,
+.am-footer-info h2 {
+    font-family: "Oswald", "Arial Narrow", sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: #233746;
+}
+
+/* RÉSEAUX SOCIAUX */
+
+.am-newsletter .am-social-icons {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.am-newsletter .am-social-icons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid #65b5cb;
+    border-radius: 50%;
+    background: transparent;
+    color: #233746;
+    transition: all 0.3s ease;
+}
+
+.am-newsletter .am-social-icons svg {
+    width: 19px;
+    height: 19px;
+}
+
+.am-newsletter .am-social-icons a:hover {
+    background: #19a6cf;
+    border-color: #19a6cf;
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* FORMULAIRE NEWSLETTER */
+
+.am-newsletter input {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid #dedede;
+    border-radius: 3px;
+    background: white;
+    font-size: 16px;
+}
+
+.am-newsletter button {
+    margin: 12px 0 5px;
+    padding: 8px 18px;
+    border: 1px solid #19a6cf;
+    border-radius: 3px;
+    color: #19a6cf;
+    background: transparent;
+    transition: all 0.3s ease;
+}
+
+.am-newsletter button:not(:disabled):hover {
+    background: #19a6cf;
+    color: white;
+}
+
+.am-newsletter small {
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* FOOTER PRINCIPAL */
+
+.am-footer-info {
+    background: #f5f6f8;
+    padding: 100px 4% 65px;
+    color: #252525;
+}
+
+.am-footer-info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: start;
+    gap: 40px;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+/* LOGO ACTION MEPHI */
+
+.am-footer-info .am-footer-logo {
+    display: block;
+    width: 110px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 0 20px 0;
+    object-fit: contain;
+}
+
+/* TEXTES DU FOOTER */
+
+.am-footer-info p,
+.am-footer-info address,
+.am-footer-info li {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.am-footer-info h2 {
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+/* MOYENS DE PAIEMENT */
+
+.am-payment-methods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 10px;
+}
+
+.am-payment-methods span {
+    background: #19a6cf;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 3px;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+/* TABLETTE */
+
+@media (max-width: 991px) {
+    .am-footer-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* TÉLÉPHONE */
+
+@media (max-width: 767px) {
+    .am-newsletter-grid,
+    .am-footer-info-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .am-newsletter,
+    .am-footer-info {
+        padding: 40px 20px;
+    }
+
+    .am-newsletter .am-social-icons {
+        gap: 10px;
+    }
+
+    .am-newsletter .am-social-icons a {
+        width: 40px;
+        height: 40px;
+    }
+
+    .am-footer-info .am-footer-logo {
+        width: 100px;
+    }
+}
+
+
+
+
+
+/* ==========================================
    FOOTER ET DÉFILEMENT RESPONSIVE
 ========================================== */
 
@@ -845,6 +1061,355 @@ body{color:#233746;background:#f7f9fb;line-height:1.7}nav,footer,.hero{backgroun
 
     .am-social {
         padding: 5px 0;
+    }
+}
+
+
+/* ==========================================
+   NEWSLETTER ET RÉSEAUX SOCIAUX
+   ========================================== */
+
+.am-newsletter {
+    background: #daf1f8;
+    padding: 65px 4%;
+    color: #252525;
+    scroll-margin-top: 150px;
+}
+
+.am-newsletter-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+.am-newsletter h2 {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 30px;
+}
+
+.am-newsletter label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.am-newsletter input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: white;
+    font-size: 17px;
+}
+
+.am-newsletter button {
+    display: block;
+    margin: 15px 0;
+    padding: 10px 20px;
+    border: 1px solid #19a6cf;
+    border-radius: 4px;
+    background: transparent;
+    color: #1596bb;
+    font-weight: 600;
+}
+
+.am-newsletter button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.am-newsletter small {
+    display: block;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   INFORMATIONS DU FOOTER
+   ========================================== */
+
+.am-footer-info {
+    background: #f5f6f8;
+    color: #252525;
+    padding: 80px 4%;
+}
+
+.am-footer-info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 40px;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+.am-footer-logo {
+    width: 150px;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+.am-footer-info h2 {
+    font-size: 27px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.am-footer-info p,
+.am-footer-info address,
+.am-footer-info li {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.am-footer-info address {
+    font-style: normal;
+    overflow-wrap: anywhere;
+}
+
+.am-footer-info ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.am-footer-info a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.am-footer-info a:hover {
+    color: #1596bb;
+    text-decoration: underline;
+}
+
+.am-payment-methods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.am-payment-methods span {
+    background: #19a6cf;
+    color: white;
+    font-weight: 800;
+    padding: 8px 12px;
+    border-radius: 5px;
+}
+
+/* ==========================================
+   PARCOURS DU FONDATEUR
+   ========================================== */
+
+.am-founder-quote {
+    background: #daf1f8;
+    border-left: 5px solid #19a6cf;
+    padding: 25px 30px;
+    margin: 35px 0;
+    border-radius: 6px;
+    font-size: 19px;
+    font-weight: 600;
+    font-style: italic;
+    line-height: 1.8;
+    color: #123a59;
+}
+
+/* ==========================================
+   PAGE CONTACT - ACTION MEPHI
+   ========================================== */
+
+.am-contact {
+    background: #f7f9fb;
+    color: #233746;
+}
+
+.am-contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: 35px;
+    align-items: start;
+}
+
+.am-contact-card {
+    background: white;
+    padding: 35px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.am-contact-card h2,
+.am-contact-location h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #123a59;
+    margin-bottom: 25px;
+}
+
+.am-contact-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-top: 25px;
+    margin-bottom: 8px;
+}
+
+.am-contact-card address {
+    font-style: normal;
+    line-height: 1.8;
+}
+
+.am-contact-card a {
+    color: #1596bb;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.am-contact-card a:hover {
+    text-decoration: underline;
+}
+
+/* FORMULAIRE */
+
+.am-contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.am-contact-form label {
+    font-weight: 600;
+}
+
+.am-contact-form input:not([type="checkbox"]),
+.am-contact-form select,
+.am-contact-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 15px;
+    border: 1px solid #ccd5dc;
+    border-radius: 5px;
+    background: #ffffff;
+    font: inherit;
+    color: #233746;
+}
+
+.am-contact-form textarea {
+    resize: vertical;
+}
+
+.am-contact-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 400;
+    margin: 15px 0;
+}
+
+.am-contact-consent input {
+    margin-top: 5px;
+    flex-shrink: 0;
+}
+
+.am-contact-form button {
+    background: #19a6cf;
+    color: white;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 5px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.am-contact-form button:not(:disabled):hover {
+    background: #123a59;
+}
+
+.am-contact-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.am-contact-form small {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* LOCALISATION */
+
+.am-contact-location {
+    margin-top: 50px;
+    margin-bottom: 30px;
+}
+
+.am-contact-location iframe {
+    display: block;
+    border: 0;
+    border-radius: 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 767px) {
+
+    .am-contact-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .am-contact-card {
+        padding: 22px;
+    }
+
+    .am-contact-card h2,
+    .am-contact-location h2 {
+        font-size: 24px;
+    }
+
+    .am-contact-location iframe {
+        height: 300px;
+    }
+
+}
+
+
+@media (max-width: 767px) {
+    .am-founder-quote {
+        padding: 20px;
+        font-size: 16px;
+    }
+}
+
+/* TABLETTE */
+
+@media (max-width: 991px) {
+    .am-footer-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+    .am-newsletter-grid,
+    .am-footer-info-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .am-newsletter,
+    .am-footer-info {
+        padding: 40px 20px;
+    }
+
+    .am-newsletter h2,
+    .am-footer-info h2 {
+        font-size: 23px;
+    }
+
+    .am-footer-logo {
+        width: 120px;
     }
 }
 

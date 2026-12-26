@@ -182,28 +182,111 @@ export default function NousDecouvrir() {
                         className="am-about-section"
                     >
 
+
                         <h2>
-                            À propos du fondateur
+                            Notre fondateur : un parcours de résilience,
+                            de foi et d’engagement
                         </h2>
 
                         <p>
-                            Monsieur
-                            {" "}
-                            <strong>Ike David BAALI</strong>
-                            {" "}
-                            est le fondateur de l’association
-                            ACTION MEPHI.
-                            Personne vivant avec un handicap,
-                            il a connu l’abandon, le rejet
-                            et la mendicité.
+                            Monsieur <strong>Ike David BAALI</strong>,
+                            originaire de la République démocratique du Congo
+                            et de nationalité allemande, est le fondateur
+                            et président de l’association ACTION MEPHI.
+                            Évangéliste, chanteur gospel et auteur-compositeur,
+                            il incarne un parcours marqué par la persévérance,
+                            la foi et l’engagement au service des autres.
                         </p>
 
                         <p>
-                            Restauré à travers la musique
-                            gospel, il a découvert que
-                            l’adoration peut devenir un chemin
-                            de guérison et de transformation.
+                            Atteint de poliomyélite, il vit avec un handicap
+                            physique qui a profondément marqué son parcours
+                            personnel. Il a connu l’abandon, le rejet,
+                            la discrimination, l’exclusion sociale
+                            et la mendicité. Confronté à de nombreuses
+                            difficultés, il a expérimenté personnellement
+                            les réalités auxquelles sont confrontées
+                            les personnes en situation de handicap,
+                            notamment en Afrique.
                         </p>
+
+                        <p>
+                            Cependant, loin de se laisser définir par son
+                            handicap ou les circonstances de sa vie,
+                            il a puisé dans sa foi en Dieu, sa détermination
+                            et son courage la force de surmonter les obstacles.
+                        </p>
+
+                        <p>
+                            Son parcours l’a conduit de la République
+                            démocratique du Congo à l’Allemagne, puis à la
+                            France, où il poursuit son engagement artistique,
+                            professionnel et humanitaire. Passionné également
+                            par les nouvelles technologies, il s’est formé
+                            au développement informatique, démontrant que
+                            le handicap ne doit pas constituer une limite
+                            à l’apprentissage, à l’autonomie et à la
+                            réalisation de ses ambitions.
+                        </p>
+
+                        <h3>De l’épreuve à l’engagement humanitaire</h3>
+
+                        <p>
+                            Ayant personnellement connu la souffrance,
+                            le rejet et la mendicité, Ike David BAALI
+                            a choisi de transformer son histoire en une
+                            mission de solidarité et d’espoir.
+                        </p>
+
+                        <p>
+                            C’est de cette expérience personnelle qu’est née
+                            ACTION MEPHI, également appelée
+                            ACTION MEPHIBOSHETH, une association engagée
+                            dans l’accompagnement des personnes en situation
+                            de handicap, des enfants orphelins et des
+                            populations vulnérables.
+                        </p>
+
+                        <p>
+                            Son ambition est de permettre à ceux qui vivent
+                            aujourd’hui les difficultés qu’il a lui-même
+                            traversées d’accéder à l’éducation, à la formation
+                            professionnelle, à l’autonomie et à une véritable
+                            inclusion sociale.
+                        </p>
+
+                        <p>
+                            À travers ses engagements humanitaires et
+                            artistiques, il souhaite transmettre un message
+                            fort : le handicap ne doit jamais être une
+                            condamnation à la pauvreté, à la mendicité
+                            ou à l’exclusion.
+                        </p>
+
+                        <h3>Une vision, une mission, un espoir</h3>
+
+                        <p>
+                            Son parcours témoigne de la possibilité de
+                            transformer les épreuves en opportunités,
+                            la souffrance en solidarité et le rejet
+                            en engagement pour les autres.
+                        </p>
+
+                        <p>
+                            Aujourd’hui, à travers ACTION MEPHI, il poursuit
+                            une mission profondément ancrée dans ses valeurs :
+                            restaurer la dignité humaine, défendre l’égalité
+                            des chances et construire une société dans
+                            laquelle chaque personne peut trouver sa place,
+                            quelles que soient ses difficultés.
+                        </p>
+
+                        <blockquote className="am-founder-quote">
+                            « Le handicap ne définit pas la valeur d’une
+                            personne. Chaque être humain mérite le respect,
+                            la dignité et la possibilité de construire
+                            son avenir. »
+                        </blockquote>
 
                         <ul>
                             <li>
@@ -300,7 +383,7 @@ export default function NousDecouvrir() {
                                             Motivation
                                         </li>
                                         <li>
-                                             Être encouragé
+                                            Être encouragé
                                         </li>
                                         <li>
                                             Integration

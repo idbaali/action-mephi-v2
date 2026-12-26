@@ -16,6 +16,7 @@ import DonationForm from "./pages/DonationForm";
 import Actualites from "./pages/Actualites";
 import ArticleDetail from "./pages/ArticleDetail";
 import NousDecouvrir from "./pages/NousDecouvrir";
+import Contact from "./pages/Contact";
 
 // ==========================================
 // 2. ESPACE DONATEUR
@@ -61,6 +62,11 @@ export default function App() {
                 <Route
                     path="/nous-decouvrir"
                     element={<NousDecouvrir />}
+                />
+
+                <Route
+                    path="/contact"
+                    element={<Contact />}
                 />
 
                 <Route

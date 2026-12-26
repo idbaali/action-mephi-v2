@@ -5,6 +5,9 @@ import { Link } from "react-router-dom";
 
 // Menu principal réutilisable
 import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
+import Newsletter from "../components/Newsletter";
+import FooterInfo from "../components/FooterInfo";
 
 
 import Carousel from "../components/Carousel";
@@ -402,11 +405,9 @@ export default function Home() {
                 11. PIED DE PAGE
             ========================================== */}
 
-            <footer className="text-center p-4">
-
-                © {new Date().getFullYear()} ACTION MEPHI
-
-            </footer>
+            <Newsletter />
+            <FooterInfo />
+            <Footer />
 
         </>
 

@@ -63,10 +63,15 @@ export default function Navbar() {
     function TopLinks() {
         return (
             <>
-                <span>S'inscrire à la newsletter</span>
+                <span></span>
+                <Link to="/newsletter" onClick={closeMenu}>
+                    S'inscrire à la newsletter
+                </Link>
                 <span>Radio</span>
-                <span>Contact</span>
-                <span>FAQ</span>
+                <Link to="/contact" onClick={closeMenu}>
+                    Contact
+                </Link>
+
 
                 <Link to="/admin/login" onClick={closeMenu}>
                     Connexion
@@ -85,9 +90,9 @@ export default function Navbar() {
 
                 <div className="am-social">
 
-                    <span>SUIVEZ-NOUS</span>
+                    <span className="am-topbar-name">ACTION MEPHIBOSHETH</span>
 
-                    <SocialLinks />
+
 
                 </div>
 
@@ -178,9 +183,8 @@ export default function Navbar() {
 
                 <div
                     id="am-navigation"
-                    className={`am-navigation ${
-                        menuOpen ? "am-open" : ""
-                    }`}
+                    className={`am-navigation ${menuOpen ? "am-open" : ""
+                        }`}
                 >
 
                     <NavLink
